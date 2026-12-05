@@ -19,7 +19,7 @@ Hermes Agent（上游内核，MIT）的**中文发行版**：Windows 单个 `Set
 | 沙盒验收 | 全新 Windows Sandbox 从零装通：**安装段 5 分 14 秒**，连点完成 → 起程序 → 自检合计 **6 分 17 秒**；`--selftest` = `SUMMARY pass=16 fail=0`；`dist-webapp` 落位 **1077** 个文件 |
 | 产物位置 | NAS `/home/hcn/build-app/release/HerMemorySetup.exe`；PC `C:\Users\HCN\Downloads\Setup.exe`（同一个 sha256） |
 | 沙盒证据 | PC `D:\hm-sb\run4\`：`drive.log`（点击+心跳）、`install.log`、`hm-selftest.log`、`shot-*.png` |
-| 代码 | GitHub `Prom1seCN/HerMemory` `main`，出包时 HEAD `fcde5d4` |
+| 代码 | GitHub `Prom1seCN/HerMemory` `main`；安装包对应的代码提交是 `fcde5d4`（之后的提交只改文档） |
 
 **下一版要先看的待办**：代码签名（现在 SmartScreen 必拦一次）；体积 461 MB（ffmpeg 162 MB 无国内镜像，只能随包）；
 GitHub Release 上传（NAS 无 `gh` CLI 也无 token，只能由有 token 的一侧做）；真机「陌生人试跑」尚未做过（沙盒 ≠ 陌生人）。
