@@ -3284,10 +3284,16 @@ namespace HerMemory
         private bool _installAborted;                          // 用户主动中止（超时与中止要分开报）
         private Process? _installProc;                         // 安装子进程（退出保护 / 中止时杀）
 
-        /// <summary>安装整体硬超时上限。install.ps1 内部只对 gateway 段设了超时，
-        /// **整条安装链**仍可能因未发现的交互点或网络停滞无限挂起——向导此前没有任何中止入口，
-        /// 用户只能杀进程。离线解压 + 首次 venv/npm 的宽裕上界取 30 分钟。</summary>
-        private static readonly TimeSpan InstallTimeout = TimeSpan.FromMinutes(30);
+        /// <summary>安装超时分成两条线：**停滞**与**硬上限**。
+        /// 起因：整条链固定 30 分钟是错的——家里网速装 chromium（172 MB）+ Python 依赖，
+        /// 30 分钟只够走到 96%，进度条明明还在动却被判超时（同学装机实测）。
+        /// 现在只认"多久没有输出"：install.ps1 的进度行每秒都在刷，只要还在下载就一直等下去；
+        /// 真正挂死（交互点、DNS 卡住）会在 10 分钟内没有任何输出，那时才判死。
+        /// 硬上限 120 分钟只是防止进程半死不活地占着界面。</summary>
+        private static readonly TimeSpan InstallHardLimit = TimeSpan.FromMinutes(120);
+        private static readonly TimeSpan InstallIdleLimit = TimeSpan.FromMinutes(10);
+        private DateTime _lastInstallOutput = DateTime.UtcNow;
+        private string? _installTimeoutReason;
 
         /// <summary>清理 %TEMP% 里遗留的安装答案文件。答案文件含**明文 API Key**，失败时被刻意保留
         /// 以支持续装，于是反复重试会在临时目录里累积多份明文密钥；只保留当前这一份。</summary>
@@ -3355,8 +3361,33 @@ namespace HerMemory
             BtnInstallAbort.Visibility = Visibility.Visible;
             _installStage = stage;
             try { _installCts?.Dispose(); } catch { }
-            _installCts = new CancellationTokenSource(InstallTimeout);
+            _installCts = new CancellationTokenSource();
             var installCt = _installCts.Token;
+            _lastInstallOutput = DateTime.UtcNow;
+            _installTimeoutReason = null;
+            // 看门狗：不再按总时长杀，只按"有没有新输出"杀。
+            _ = Task.Run(async () =>
+            {
+                var started = DateTime.UtcNow;
+                while (!installCt.IsCancellationRequested)
+                {
+                    try { await Task.Delay(5000, installCt); } catch { return; }
+                    var idle = DateTime.UtcNow - _lastInstallOutput;
+                    if (idle > InstallIdleLimit)
+                    {
+                        _installTimeoutReason = $"安装停滞（超过 {InstallIdleLimit.TotalMinutes:0} 分钟没有任何输出）已终止。"
+                            + Environment.NewLine + "多半是网络断了或某个源连不上；换个网络环境后点「重新安装」会接着装。";
+                        try { _installCts!.Cancel(); } catch { }
+                        return;
+                    }
+                    if (DateTime.UtcNow - started > InstallHardLimit)
+                    {
+                        _installTimeoutReason = $"安装超时（超过 {InstallHardLimit.TotalMinutes:0} 分钟）已终止。";
+                        try { _installCts!.Cancel(); } catch { }
+                        return;
+                    }
+                }
+            });
             StartTips();
 
             void Record(string? l)
@@ -3476,6 +3507,7 @@ namespace HerMemory
                         try { p.StandardInput.Close(); } catch { }
                         void HandleLine(string raw)
                         {
+                            _lastInstallOutput = DateTime.UtcNow;   // 任何一行（含进度行）都算"还活着"
                             var line = raw.EndsWith("\r") ? raw[..^1] : raw;
                             if (line.StartsWith("##HM-MIRROR## "))
                             {
@@ -3539,7 +3571,11 @@ namespace HerMemory
                         string diagText;
                         lock (_installTail)
                         {
-                            var tailLines = _installTail.Where(l => !string.IsNullOrWhiteSpace(l) && !l.StartsWith("##HM-PROGRESS##") && !l.StartsWith("##HM-MIRROR##"))
+                            var tailLines = _installTail.Where(l => !string.IsNullOrWhiteSpace(l)
+                                                && !l.StartsWith("##HM-PROGRESS##") && !l.StartsWith("##HM-MIRROR##")
+                                                // 下载进度行（chromium: 96.4% 166.6 MiB / 172.8 MiB）刷屏且没有诊断价值，
+                                                // 失败时它们会把真正的错误挤出后 16 行。
+                                                && !l.TrimStart().StartsWith("chromium:", StringComparison.Ordinal))
                                             .Select(l => l.Trim()).TakeLast(16).ToList();
                             tailText = string.Join(Environment.NewLine, tailLines);
                             diagText = DiagnoseInstallFailure(string.Join("\n", tailLines));
@@ -3547,9 +3583,7 @@ namespace HerMemory
                         // 分阶段的文案必须整体跟着阶段走：标题/退出码说明/页脚引导三处都要一致，
                         // 否则会出现「按钮写重新配置、页脚写重新安装」这种自相矛盾（用户实拍命中过）。
                         var why = exit == -3 ? (stage == 1 ? "安装已中止。" : "配置已中止。")
-                            : exit == -2 ? (stage == 1
-                                ? $"安装超时（超过 {InstallTimeout.TotalMinutes:0} 分钟）已终止。"
-                                : $"配置超时（超过 {InstallTimeout.TotalMinutes:0} 分钟）已终止。")
+                            : exit == -2 ? (_installTimeoutReason ?? (stage == 1 ? "安装超时已终止。" : "配置超时已终止。"))
                             : $"失败原因（退出码 {exit}，输出末尾 16 行）：";
                         Dispatcher.Invoke(() =>
                         {

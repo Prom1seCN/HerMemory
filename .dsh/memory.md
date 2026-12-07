@@ -202,6 +202,11 @@ PC `D:\hm-sb\`：
   `PageSetup` 三步骤向导里（「设置 → 配置向导」可重进），完成标记在 `%LOCALAPPDATA%\HerMemory\ui-state.json`。
 - 程序本体由 Setup 释放到 `Program Files\HerMemory`；`install.ps1` 只装内核与运行时，不铺程序本体。
 
+- **安装超时只能按「停滞」判定，不能按总时长**：整条链要下约 2.4 GB（git/CPython/Node/依赖/chromium 172 MB），
+  家用宽带 1–2 MB/s 就是 20–40 分钟。曾经是"整条链 30 分钟"硬上限，结果进度条还在动就被杀
+  （真实装机在 chromium 96% 处命中）。现在：连续 10 分钟没有任何输出才终止，硬上限 120 分钟。
+- 超时/失败后点「重新安装」会跳过已完成步骤并续传，实测能装完（同学装机第二次成功）。
+
 ## Linux / NAS 安装
 
 没有桌面程序，也没有单文件安装包：`git clone` 仓库 → `bash install.sh`（交互）或
