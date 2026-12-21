@@ -6,7 +6,7 @@
 
 # 你的AI。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![Hermes](https://img.shields.io/badge/Hermes-v0.23.0-22D3EE)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
 
@@ -182,7 +182,7 @@ HERMEMORY_HEADLESS=1 bash install.sh   # 无交互（装完自己跑 hermes mode
 
 </div>
 
-本项目采用 [MIT License](LICENSE) 开源，内核基于 [Nous Research](https://github.com/NousResearch/hermes-agent) 的开源 Agent 架构。完全免费，无商业行为。
+本项目采用 [MITNC-1.0](LICENSE)（MIT + NO CLAUDE）协议开源，内核基于 [Nous Research](https://github.com/NousResearch/hermes-agent) 的开源 Agent 架构。完全免费，无商业行为。
 
 上游组件声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
