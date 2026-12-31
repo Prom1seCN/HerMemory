@@ -3,7 +3,7 @@
   HerMemory 随包素材构建（v0.22 架构：只产两件 + 两个戳）
 
   用法（打包机 = 有网络的 Windows；GitHub 走系统代理）：
-    powershell -ExecutionPolicy Bypass -File build-offline.ps1 [-Tag v0.22.2] [-OutDir build\minimal]
+    powershell -ExecutionPolicy Bypass -File build-offline.ps1 [-Tag v0.23.0] [-OutDir build\minimal]
 
   产出（默认 build\minimal\）：
     hermes-agent.bundle          上游 pin 工作树的 git bundle（快照仓库，约 83 MB）
@@ -33,14 +33,14 @@
       · 完整历史实测 1.1 GB（54,454 个提交），随包不现实。
     所以把 pin 的工作树重新做成一个**单提交仓库**（树字节与 pin 完全一致、带 vX.Y.Z tag），
     用 `* -text` 关掉行尾转换以保证字节不变，再打包。安装时 -Commit 指向这个合成提交，
-    `git describe --tags` 仍是 v0.22.2，版本号显示正确；代价是 commit sha 与上游不同
+    `git describe --tags` 仍是 v0.23.0，版本号显示正确；代价是 commit sha 与上游不同
     （安装戳与 `hermes --version` 末尾会显示合成 sha，属已知取舍）。
 
   其余重依赖（CPython 3.14 / Node 26 / Chromium / PyPI 依赖）安装时由 PM 从官方 sha256
   镜像（hermes-assets.nousresearch.com）与国内索引取。
 #>
 param(
-    [string]$Tag = "v0.22.2",
+    [string]$Tag = "v0.23.0",
     [string]$OutDir = "build\minimal",
     [string]$RepoUrl = "https://github.com/NousResearch/hermes-agent.git",
     [string]$WorkDir = "build\offline",

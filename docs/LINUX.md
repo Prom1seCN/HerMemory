@@ -21,7 +21,7 @@ cd HerMemory
 bash install.sh          # 需要交互式终端；中途 Ctrl+C 可退出，重跑会从断点继续
 ```
 
-内核默认钉上游 **v0.22.2**（用仓库里的 `hermes-agent.upstream-commit`），不会装成 main 最新版。
+内核默认钉上游 **v0.23.0**（用仓库里的 `hermes-agent.upstream-commit`），不会装成 main 最新版。
 
 **升级**：进到同一个仓库目录，`git pull` 后重跑 `bash install.sh`。
 已完成步骤自动跳过；内核版本不一致时会走升级分支，记忆与配置保留。

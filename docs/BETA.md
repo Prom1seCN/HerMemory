@@ -11,7 +11,7 @@
 
 ## 二、下载与校验
 
-- 文件：`Setup.exe`，约 **403 MB**
+- 文件：`Setup.exe`，约 **461 MB**
 - SHA256：以发行页上公布的那一串为准（每个构建都不同，别用别处抄来的）
 - 校验方法（PowerShell）：`Get-FileHash .\Setup.exe -Algorithm SHA256`，与发行页逐字符对比
 
@@ -36,7 +36,7 @@
 ## 五、装好之后怎么确认
 
 打开程序 → 左下「体检」→ 全部通过即正常。
-命令行验证（可选）：`%LOCALAPPDATA%\hermes\bin\hermes.exe --version`，应显示 `Hermes Agent v0.22.2`。
+命令行验证（可选）：`%LOCALAPPDATA%\hermes\bin\hermes.exe --version`，应显示 `Hermes Agent v0.23.0`。
 
 ## 六、出问题请发我这些
 

@@ -126,13 +126,13 @@
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)..\build\app\HerMemory.exe')"
            Text="安装器缺少程序本体：build\app\HerMemory.exe 不存在。请用 build-release.ps1 构建（它会先发布程序本体）。" />
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)$(HmPayloadDir)\hermes-agent.bundle')"
-           Text="安装器缺少内核 bundle：build\minimal\hermes-agent.bundle 不存在。请先运行 build-offline.ps1 -Tag v0.22.2。" />
+           Text="安装器缺少内核 bundle：build\minimal\hermes-agent.bundle 不存在。请先运行 build-offline.ps1 -Tag v0.23.0。" />
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)$(HmPayloadDir)\hermes-agent.commit')"
-           Text="安装器缺少内核 commit 戳：build\minimal\hermes-agent.commit 不存在。请先运行 build-offline.ps1 -Tag v0.22.2。" />
+           Text="安装器缺少内核 commit 戳：build\minimal\hermes-agent.commit 不存在。请先运行 build-offline.ps1 -Tag v0.23.0。" />
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)$(HmPayloadDir)\uv.exe')"
-           Text="安装器缺少 uv：build\minimal\uv.exe 不存在。请先运行 build-offline.ps1 -Tag v0.22.2。" />
+           Text="安装器缺少 uv：build\minimal\uv.exe 不存在。请先运行 build-offline.ps1 -Tag v0.23.0。" />
     <Error Condition="!Exists('$(MSBuildThisFileDirectory)$(HmPayloadDir)\uv.version')"
-           Text="安装器缺少 uv 版本戳：build\minimal\uv.version 不存在。请先运行 build-offline.ps1 -Tag v0.22.2。" />
+           Text="安装器缺少 uv 版本戳：build\minimal\uv.version 不存在。请先运行 build-offline.ps1 -Tag v0.23.0。" />
     <!-- 运行时大件（git / python / node）按 sha256 命名，随包预置 PM 缓存。
          一个都没有就意味着 Setup 会退化成“全量联网下载”，国内用户会卡在 200 KB/s。 -->
     <Error Condition="'@(RuntimeArtifact)' == '' and '$(HmLean)' != 'true' and !Exists('$(HmPayloadZip)')"

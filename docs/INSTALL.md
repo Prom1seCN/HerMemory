@@ -23,7 +23,7 @@ HerMemory. Your memory.
 - Ubuntu 22 / 24 或主流 NAS
 - 普通用户账号（安装器拒绝以 root 运行）
 - 已装 git 与 curl：`sudo apt install git curl`
-- 需要能访问 GitHub（内核 clone，以及 uv / ffmpeg 两个制品；把 `hermes-agent.bundle` 放在仓库根可免 clone）。内核默认钉上游 v0.22.2（随仓库的 `hermes-agent.upstream-commit`）；PyPI、npm、Node、CPython 都走国内镜像，sha256 校验不变
+- 需要能访问 GitHub（内核 clone，以及 uv / ffmpeg 两个制品；把 `hermes-agent.bundle` 放在仓库根可免 clone）。内核默认钉上游 v0.23.0（随仓库的 `hermes-agent.upstream-commit`）；PyPI、npm、Node、CPython 都走国内镜像，sha256 校验不变
 - 图形库：默认会装「浏览器与电脑操作」里的 `cua-driver`，它依赖 X11/GL 一组库；headless 服务器要么先装依赖，要么跳过：
   `sudo apt install -y libxi6 libxtst6 libxkbcommon0 libxkbcommon-x11-0 libgl1 libegl1 libgbm1 libdrm2`
   或 `HERMEMORY_SKIP_COMPUTER_USE=1 bash install.sh`（之后可 `hermes pm install cua-driver` 补装）
@@ -61,7 +61,7 @@ bash install.sh
 | 你现在的状态 | 安装器会怎么做 | 你的数据 |
 | --- | --- | --- |
 | 从没装过 | 全新安装：落位内核 → 装运行环境 → 建记忆库 → 铺出厂文件 → 扫码 | 没有可丢的 |
-| 已装旧版 HerMemory（0.1.0） | 识别版本不同 → 升级内核到 v0.22.2 → 重建网关任务 → 其余沿用 | 记忆库、记忆、API Key、微信绑定全部保留 |
+| 已装旧版 HerMemory（0.1.0） | 识别版本不同 → 升级内核到 v0.23.0 → 重建网关任务 → 其余沿用 | 记忆库、记忆、API Key、微信绑定全部保留 |
 | 已有自己的 Hermes（CLI/其他发行版） | **接管**：沿用同一个数据目录，升级内核，加上 HerMemory 的记忆库与皮肤 | 配置、会话、技能保留；改动前自动备份 `config.yaml` / `.env` |
 
 两条硬规则：
@@ -73,7 +73,7 @@ bash install.sh
 
 | 步骤 | 动作 | 你需要做 |
 | --- | --- | --- |
-| 1 | 落位 Hermes 官方内核（锁定 v0.22.2，上游 d923a5e 的工作树）：从随包 git bundle 检出，零网络 | 等待 |
+| 1 | 落位 Hermes 官方内核（锁定 v0.23.0，上游 2bd378e 的工作树）：从随包 git bundle 检出，零网络 | 等待 |
 | 2 | 由上游 PM 装运行环境：Python 3.14、Node、工具二进制与 Python 依赖（全部按 `pm/lock.json` 的 sha256 校验） | 等待，需联网 |
 | 3 | 建立记忆库 `~/vault`：普通文件夹，用户文档与 AI 记忆都在其中 | 无 |
 | 4 | 铺出厂五文件：MEMORY / USER / SOUL / AGENTS / AUTOMATION。已存在的文件一律跳过，不覆盖 | 无 |
@@ -112,7 +112,7 @@ bash install.sh
 
 ## 从 0.1.0 升级
 
-**Windows**：新版安装包会检测到已有安装，并把内核从 v0.21.0 升到 v0.22.2；vault、记忆、API Key、
+**Windows**：新版安装包会检测到已有安装，并把内核从 v0.21.0 升到 v0.23.0；vault、记忆、API Key、
 微信绑定、深色/关闭行为等偏好都不动（配置在 `config.yaml` / `.env`，升级前会各留一份
 `.pre-hermemory-<时间戳>` 备份）。判定依据是 `hermes --version` 的版本号，不是「文件在不在」——
 否则旧内核跑得起来就会被误判成已装。

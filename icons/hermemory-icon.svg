@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="hm-left" gradientUnits="userSpaceOnUse" x1="0" y1="207" x2="0" y2="817">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#164E63"/>
+    </linearGradient>
+    <linearGradient id="hm-right" gradientUnits="userSpaceOnUse" x1="0" y1="207" x2="0" y2="817">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <polygon points="412,207 627,512 412,817 197,512" fill="url(#hm-left)"/>
+  <polygon points="612,207 827,512 612,817 397,512" fill="url(#hm-right)"/>
+</svg>

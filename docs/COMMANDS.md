@@ -45,5 +45,5 @@ Windows 桌面程序里也有同一份列表：主界面 →「常用命令」�
 
 日志在 `~/.hermes/logs/`，实时看：`tail -f ~/.hermes/logs/*.log`。
 
-> **不要执行 `hermes update`。** HerMemory 锁定内核版本（当前 v0.22.2，含发行版补丁），
+> **不要执行 `hermes update`。** HerMemory 锁定内核版本（当前 v0.23.0，含发行版补丁），
 > 直接更新会绕过这层锁定。升级请用 HerMemory 安装包（Windows）或重新运行 `install.sh`（Linux）。

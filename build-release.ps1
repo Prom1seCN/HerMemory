@@ -136,7 +136,7 @@ Step "3/3 发布安装器（内嵌程序本体 + 最小素材）"
 # v0.22：随包只有内核 bundle + uv 两件（build-offline.ps1 产出）。
 # 其余重依赖由 PM 在安装时从官方 sha256 镜像与国内索引取，见 install.ps1 的镜像链。
 $kernelBundle = Join-Path $Root "build\minimal\hermes-agent.bundle"
-if (-not (Test-Path $kernelBundle)) { throw "缺少内核 bundle：$kernelBundle。请先运行 build-offline.ps1 -Tag v0.22.2。" }
+if (-not (Test-Path $kernelBundle)) { throw "缺少内核 bundle：$kernelBundle。请先运行 build-offline.ps1 -Tag v0.23.0。" }
 
 # 2b. 随包大件压成一个 zip：Setup 内嵌单个 payload/payload.zip，体积按实际压缩比省下来。
 $payloadZip = Join-Path $Root "build\payload.zip"

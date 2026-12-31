@@ -235,7 +235,7 @@ else
         PINNED_HERMES_COMMIT="$(tr -d '[:space:]' < "$SRC/hermes-agent.commit" 2>/dev/null || true)"
     fi
     # 没有随包 bundle 时，快照提交（hermes-agent.commit）在 GitHub 上根本不存在——只存在于
-    # bundle 里。这时改钉「真实上游提交」，Linux 装出来的才是锁定的 v0.22.2，而不是上游 main
+    # bundle 里。这时改钉「真实上游提交」，Linux 装出来的才是锁定的 v0.23.0，而不是上游 main
     # 的最新版（2026-10-30 容器实测：没这一步装成了 v0.22.5）。
     if [ -z "$KERNEL_BUNDLE" ] && [ -f "$SRC/hermes-agent.upstream-commit" ]; then
         PINNED_HERMES_COMMIT="$(tr -d '[:space:]' < "$SRC/hermes-agent.upstream-commit" 2>/dev/null || true)"
