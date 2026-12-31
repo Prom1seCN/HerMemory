@@ -14,7 +14,7 @@
 | 程序版本 | `0.3.0`（`shell/HerMemory.csproj` 的 `<Version>`）；**没有用户明确命令不要改版本号** |
 | 内核 | Hermes **v0.23.0** = commit `2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19`（`hermes-agent.upstream-commit`） |
 | 已发布 | GitHub Release `v0.3.0`（2026-12-17）：`Setup.exe` 461,235,210 B，sha256 `a040bb5315e127263d5ff0beed0fc7592fb907be631459f712466d61542f268a`；对应代码提交 `fcde5d4` |
-| 工作区 HEAD | `c29580b`；比发布版多 `7540fd3`（安装超时改成停滞判定：10 分钟无输出终止 / 硬上限 120 分钟，**尚未发版、尚未完成端到端验证**）和 `c29580b`（`.dsh` 不入库） |
+| 工作区 HEAD | 以 `git log --oneline -5` 为准；包含 `10e0ee3`（开源协议 MIT → MITNC-1.0）、`c29580b`（`.dsh` 不入库）和 `7540fd3`（安装超时改成停滞判定：10 分钟无输出终止 / 硬上限 120 分钟，**尚未发版、尚未完成端到端验证**） |
 | 已验证验收 | Windows Sandbox 全新安装：5 分 14 秒到完成页；`--selftest` = `SUMMARY pass=16 fail=0`；`dist-webapp` 落位 1077 个文件（在已发布的 `a040bb…` 上验证） |
 | 当前主线 | `docs/验收清单-陌生人试跑.md`：陌生人真机试跑通；发版前把超时修复重新出包并验证 |
 
